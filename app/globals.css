@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   JUXBRYTE — Design tokens
+   All brand values live here. To rebrand: change the CSS variables below and
+   the Mantine theme in components/providers/Providers.tsx. Nothing else needs
+   to change. Fonts are injected by next/font as --font-display / --font-body /
+   --font-mono in app/layout.tsx.
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* Brand — swappable placeholders */
+  --brand-ink: #0b0f14;        /* deep steel / near-black */
+  --brand-steel: #141b24;      /* panels on dark */
+  --brand-steel-2: #1f2937;    /* borders on dark */
+  --brand-signal: #f2a900;     /* hi-vis amber accent (primary) */
+  --brand-signal-600: #d99400;
+  --brand-freight: #0e5aa7;    /* logistics blue (secondary) */
+  --brand-freight-300: #4b93d6;
+  --brand-concrete: #f5f6f7;   /* light surface */
+  --brand-fog: #e6e9ec;
+
+  /* Semantic — LIGHT theme defaults */
+  --bg: #ffffff;
+  --bg-subtle: #f5f6f7;
+  --bg-panel: #ffffff;
+  --surface-invert: #0b0f14;
+  --fg: #0b0f14;
+  --fg-muted: #55606b;
+  --fg-faint: #8a949e;
+  --border: #e3e7eb;
+  --border-strong: #cdd4da;
+  --accent: var(--brand-signal);
+  --accent-fg: #0b0f14;
+  --link: var(--brand-freight);
+  --ring: color-mix(in srgb, var(--brand-signal) 55%, transparent);
+
+  --header-h: 5rem;
+  --radius: 2px; /* industrial: tight radii */
+  --shadow-lift: 0 18px 40px -20px rgba(11, 15, 20, 0.35);
+}
+
+.dark {
+  --bg: #0b0f14;
+  --bg-subtle: #0e141b;
+  --bg-panel: #141b24;
+  --surface-invert: #f5f6f7;
+  --fg: #f3f5f7;
+  --fg-muted: #9aa6b2;
+  --fg-faint: #66727e;
+  --border: #1f2a35;
+  --border-strong: #2b3846;
+  --accent: var(--brand-signal);
+  --accent-fg: #0b0f14;
+  --link: var(--brand-freight-300);
+  --ring: color-mix(in srgb, var(--brand-signal) 55%, transparent);
+  --shadow-lift: 0 24px 60px -28px rgba(0, 0, 0, 0.8);
+}
+
+/* ---- Tailwind v4 theme mapping (exposes tokens as utilities) ---- */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-panel: var(--bg-panel);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-faint: var(--fg-faint);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-link: var(--link);
+  --color-ink: var(--brand-ink);
+  --color-steel: var(--brand-steel);
+  --color-signal: var(--brand-signal);
+  --color-freight: var(--brand-freight);
+
+  --font-display: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  --breakpoint-xs: 24rem;
+}
+
+/* ---------------------------------- base --------------------------------- */
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--header-h);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "ss01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--brand-signal);
+  color: #0b0f14;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-signal);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  font-stretch: 105%;
+}
+
+/* ------------------------- signature: readout type ------------------------ */
+/* Instrumentation-style eyebrows / labels / data — the brand's voice */
+.readout {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.readout--accent { color: var(--brand-signal-600); }
+.dark .readout--accent { color: var(--brand-signal); }
+
+/* thin route rule used between/inside sections */
+.route-rule {
+  height: 1px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--border-strong) 0 10px,
+    transparent 10px 18px
+  );
+}
+
+/* hairline grid backdrop for industrial panels */
+.grid-backdrop {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--fg) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--fg) 6%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.text-balance { text-wrap: balance; }
+.text-pretty { text-wrap: pretty; }
+
+/* utility: tabular figures for counters/odometers */
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* ------------------------------ reduced motion ---------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Mantine surfaces inherit our tokens */
+.mantine-Accordion-item { background: var(--bg-panel); }
